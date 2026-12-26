@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Responsive SaaS Product Pricing Cards with Monthly/Yearly billing toggle — built by Karthik Sadhasivam.">
+  <title>NexaCloud Pricing — Project 03 | karthik_intro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Subtle ambient glassmorphism background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <!-- Lightweight confetti layer -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand">karthik_intro</span>
+      </div>
+      <span class="header-badge">Project 03 · NexaCloud Pricing</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <div class="hero-header">
+        <p class="eyebrow">Simple, Transparent SaaS Pricing</p>
+        <h1>Scale faster with NexaCloud</h1>
+        <h2 id="pricing-heading" class="section-subtitle">
+          Choose the plan that fits your workflow. Switch to yearly billing and save 20%.
+        </h2>
+      </div>
+
+      <!-- Billing Toggle + Tiny Interactive Companion Buddy -->
+      <div class="controls-bar">
+        <div class="billing-toggle" role="group" aria-label="Billing cycle">
+          <span class="toggle-slider" id="toggle-slider" aria-hidden="true"></span>
+          <button
+            type="button"
+            id="monthly"
+            class="toggle-btn active"
+            aria-pressed="true"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            id="yearly"
+            class="toggle-btn"
+            aria-pressed="false"
+          >
+            Yearly <span class="save-pill">Save 20%</span>
+          </button>
+        </div>
+
+        <!-- Tiny Animated Companion Character -->
+        <div class="mini-buddy mood-monthly" id="mini-buddy" aria-live="polite">
+          <svg class="buddy-svg" viewBox="0 0 80 86" width="52" height="56" role="img" aria-label="Pricing guide character">
+            <g class="buddy-float">
+              <!-- Crown (shows on yearly / celebrate) -->
+              <path class="buddy-crown" d="M27 14 L32 5 L40 11 L48 5 L53 14 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Antenna -->
+              <line x1="40" y1="18" x2="40" y2="9" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+              <circle class="buddy-orb" cx="40" cy="7.5" r="4" fill="#10b981"/>
+              <!-- Body -->
+              <rect x="14" y="18" width="52" height="50" rx="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+              <!-- Visor -->
+              <rect x="21" y="27" width="38" height="25" rx="10" fill="#0f172a"/>
+              <!-- Face: Monthly / Focused -->
+              <g class="face face-monthly">
+                <circle cx="32" cy="38" r="3.4" fill="#34d399"/>
+                <circle cx="48" cy="38" r="3.4" fill="#34d399"/>
+                <path d="M35 45 Q40 48.5 45 45" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Face: Yearly / Celebrate -->
+              <g class="face face-yearly">
+                <path d="M28 39 Q32 33 36 39" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M44 39 Q48 33 52 39" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M34 44 Q40 50.5 46 44 Z" fill="#34d399"/>
+              </g>
+              <!-- Face: Starter (Chill Blue) -->
+              <g class="face face-starter">
+                <path d="M28 39 Q32 36 36 39" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M44 39 Q48 36 52 39" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M36 45 Q40 47.5 44 45" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Face: Team (Power Amber) -->
+              <g class="face face-team">
+                <path d="M27 33 L36 36" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M53 33 L44 36" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="32" cy="40" r="3.2" fill="#f97316"/>
+                <circle cx="48" cy="40" r="3.2" fill="#f97316"/>
+                <path d="M35 46 Q40 43.5 45 46" fill="none" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Feet -->
+              <rect x="26" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+              <rect x="44" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+            </g>
+          </svg>
+          <p class="buddy-note" id="buddy-note">Flexible monthly billing — switch anytime!</p>
+        </div>
+      </div>
+
+      <!-- Three Pricing Cards Grid -->
+      <div class="pricing-grid">
+        <!-- Plan 1: Starter -->
+        <article class="card" data-plan="Starter" data-mood="starter">
+          <div class="card-header">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-desc">Great for solo developers and side projects.</p>
+          </div>
+
+          <div class="price-block">
+            <span class="currency" aria-hidden="true">₹</span>
+            <p
+              class="price"
+              data-monthly="499"
+              data-yearly="4,790"
+              data-savings="Save ₹1,198 per year"
+            >499</p>
+            <span class="unit">per month</span>
+          </div>
+          <p class="savings-line" aria-live="polite">Billed monthly</p>
+
+          <ul class="feature-list">
+            <li>Up to 3 active web projects</li>
+            <li>25 GB fast SSD cloud storage</li>
+            <li>Automated daily backups</li>
+            <li>Free SSL certificates &amp; custom domain</li>
+            <li>Community &amp; email support</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-outline" data-cta="Starter">
+            Start with Starter
+          </button>
+        </article>
+
+        <!-- Plan 2: Pro (Most Popular) -->
+        <article class="card card-popular" data-plan="Pro" data-mood="yearly">
+          <span class="ribbon ribbon-popular">Most Popular</span>
+          <div class="card-header">
+            <h3 class="plan-name">Pro</h3>
+            <p class="plan-desc">Built for growing apps that need speed and scale.</p>
+          </div>
+
+          <div class="price-block">
+            <span class="currency" aria-hidden="true">₹</span>
+            <p
+              class="price"
+              data-monthly="1,299"
+              data-yearly="12,470"
+              data-savings="Save ₹3,118 per year"
+            >1,299</p>
+            <span class="unit">per month</span>
+          </div>
+          <p class="savings-line" aria-live="polite">Billed monthly</p>
+
+          <ul class="feature-list">
+            <li>Unlimited active web projects</li>
+            <li>200 GB NVMe cloud storage &amp; global CDN</li>
+            <li>Real-time analytics &amp; error tracking</li>
+            <li>Zero-downtime staging previews</li>
+            <li>Priority 24/7 chat &amp; email support</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-primary" data-cta="Pro">
+            Choose Pro Plan
+          </button>
+        </article>
+
+        <!-- Plan 3: Team (Best Value) -->
+        <article class="card card-team" data-plan="Team" data-mood="team">
+          <span class="ribbon ribbon-value">Best Value</span>
+          <div class="card-header">
+            <h3 class="plan-name">Team</h3>
+            <p class="plan-desc">For engineering teams shipping together at scale.</p>
+          </div>
+
+          <div class="price-block">
+            <span class="currency" aria-hidden="true">₹</span>
+            <p
+              class="price"
+              data-monthly="2,999"
+              data-yearly="28,790"
+              data-savings="Save ₹7,198 per year"
+            >2,999</p>
+            <span class="unit">per month</span>
+          </div>
+          <p class="savings-line" aria-live="polite">Billed monthly</p>
+
+          <ul class="feature-list">
+            <li>Up to 15 team seats with role permissions</li>
+            <li>1 TB NVMe storage &amp; dedicated edge nodes</li>
+            <li>SSO authentication &amp; audit logs</li>
+            <li>99.99% uptime SLA guarantee</li>
+            <li>Dedicated technical onboarding manager</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-outline" data-cta="Team">
+            Get Team Plan
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Plan Selection Confirmation Modal -->
+  <div id="plan-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <p class="eyebrow">Plan Selected</p>
+      <h2 id="modal-title">Congratulations!</h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <button type="button" id="close-modal" class="cta-btn cta-primary">Awesome, got it!</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Karthik Sadhasivam · Demo SaaS pricing built with semantic HTML, CSS Grid &amp; Vanilla JS.</p>
+    </div>
+  </footer>
+</body>
+</html>
